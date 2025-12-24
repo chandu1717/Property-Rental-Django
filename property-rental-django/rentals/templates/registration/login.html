@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Property Rental System</title>
+    <link rel="stylesheet" href="{% load static %}{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% load static %}{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% load static %}{% static 'css/tiny-slider.css' %}">
+    <link rel="stylesheet" href="{% load static %}{% static 'css/aos.css' %}">
+</head>
+<body>
+    <div class="site-wrap">
+        <div class="site-section" id="login-section" style="min-height: 100vh; display: flex; align-items: center; background-image: url('https://images.unsplash.com/photo-1580121521203-ab94824d9382?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="bg-white p-5 rounded-lg shadow-lg" style="border: 1px solid #e9ecef; border-radius: 15px;">
+                            <h2 class="text-center mb-5 text-primary">Login</h2>
+                            <form method="post">
+                                {% csrf_token %}
+                                <div class="form-group mb-4">
+                                    <label for="{{ form.username.id_for_label }}">Username</label>
+                                    <input type="text" name="username" class="form-control form-control-lg" id="{{ form.username.id_for_label }}" required style="border-radius: 10px;">
+                                </div>
+                                <div class="form-group mb-4">
+                                    <label for="{{ form.password.id_for_label }}">Password</label>
+                                    <input type="password" name="password" class="form-control form-control-lg" id="{{ form.password.id_for_label }}" required style="border-radius: 10px;">
+                                </div>
+                                {% if form.non_field_errors %}
+                                    <div class="alert alert-danger mb-4">
+                                        {% for error in form.non_field_errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                <button type="submit" class="btn btn-primary btn-block btn-lg mb-4" style="border-radius: 10px;">Login</button>
+                            </form>
+                            <p class="text-center mt-4"><a href="{% url 'home' %}" class="text-muted">Back to Home</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% load static %}{% static 'js/jquery-3.3.1.min.js' %}"></script>
+    <script src="{% load static %}{% static 'js/jquery-migrate-3.0.1.min.js' %}"></script>
+    <script src="{% load static %}{% static 'js/jquery-ui.js' %}"></script>
+    <script src="{% load static %}{% static 'js/popper.min.js' %}"></script>
+    <script src="{% load static %}{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% load static %}{% static 'js/owl.carousel.min.js' %}"></script>
+    <script src="{% load static %}{% static 'js/jquery.stellar.min.js' %}"></script>
+    <script src="{% load static %}{% static 'js/jquery.countdown.min.js' %}"></script>
+    <script src="{% load static %}{% static 'js/bootstrap-datepicker.min.js' %}"></script>
+    <script src="{% load static %}{% static 'js/jquery.easing.1.3.js' %}"></script>
+    <script src="{% load static %}{% static 'js/aos.js' %}"></script>
+    <script src="{% load static %}{% static 'js/jquery.fancybox.min.js' %}"></script>
+    <script src="{% load static %}{% static 'js/jquery.sticky.js' %}"></script>
+    <script src="{% load static %}{% static 'js/main.js' %}"></script>
+</body>
+</html>
